@@ -2,377 +2,426 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CONFERÊNCIA | BOLÃO 2025</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bolão | Conferência</title>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
+        /* ===== Tokens (iguais ao index e ao bolao_main) ===== */
         :root {
-            --primary: #00ff88;
-            --primary-glow: rgba(0, 255, 136, 0.2);
-            --dark-bg: #0b0f1a;
-            --card-bg: #161f32;
-            --gold: #f1c40f;
-            --gold-glow: rgba(241, 196, 15, 0.4);
-            --text: #f8fafc;
-            --text-dim: #94a3b8;
+            --primary: #209869; --primary-light: #26d08b; --bg: #0f172a; --card-bg: #1e293b;
+            --text: #f8fafc; --text-dim: #94a3b8; --erro: #f87171; --ouro: #f3c94f;
         }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; max-width: 100%; overflow-x: clip; }
+        [hidden] { display: none !important; }
         body {
-            background-color: var(--dark-bg);
-            color: var(--text);
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            overflow-x: hidden;
-            padding: 10px;
-            min-height: 100vh;
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 50% -10%, rgba(38,208,139,0.12), transparent 55%);
+            background-attachment: fixed;
+            color: var(--text); font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; min-height: 100dvh;
+            margin: 0; padding: 12px; max-width: 100%; overflow-x: clip; touch-action: manipulation;
+        }
+        .container {
+            min-width: 0; width: 100%; max-width: 1320px; margin: auto 0;
+            background: linear-gradient(180deg, rgba(38,208,139,0.07), rgba(38,208,139,0) 170px), var(--card-bg);
+            padding: 20px 14px; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+        }
+        h2 { margin: 0 0 6px; font-size: 20px; }
+        :focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; }
+
+        /* ===== Marca ===== */
+        h1.marca {
+            position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+            margin: 0 0 12px; padding: 10px 14px; color: var(--text); font-size: inherit; line-height: 1; letter-spacing: 0;
+            border-radius: 20px; border: 1px solid rgba(38,208,139,0.28);
+            background: linear-gradient(135deg, rgba(15,23,42,0.55), rgba(15,23,42,0.25));
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 24px rgba(0,0,0,0.25);
+        }
+        h1.marca::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 120% at 50% 50%, rgba(38,208,139,0.32), rgba(38,208,139,0) 70%); animation: pulsa 4s ease-in-out infinite; }
+        @keyframes pulsa { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+        .marca-texto { position: relative; display: flex; flex-direction: column; align-items: center; }
+        .marca-nome {
+            font-size: 24px; font-weight: 900; letter-spacing: -1px; line-height: 1.05;
+            background: linear-gradient(180deg, #ffffff 10%, #9cf0c9 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 1px 0 #0d6b47) drop-shadow(0 2px 0 #0b5a3c) drop-shadow(0 3px 0 #094a32) drop-shadow(0 8px 8px rgba(0,0,0,0.4));
+        }
+        .marca-sub { margin-top: 6px; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--ouro); display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+        .marca-sub::before, .marca-sub::after { content: ""; width: 16px; height: 2px; border-radius: 2px; background: var(--ouro); opacity: .85; }
+        .estrela { position: absolute; width: 10px; height: 10px; animation: cintila 2.8s ease-in-out infinite; }
+        .estrela.e1 { top: -6px; left: -20px; fill: #fff; }
+        .estrela.e2 { bottom: -4px; right: -20px; fill: #ffe27a; animation-delay: -1.4s; }
+        @keyframes cintila { 0%, 100% { opacity: .15; transform: scale(.5); } 50% { opacity: 1; transform: scale(1); } }
+        .subtitle { text-align: center; color: var(--text-dim); font-size: 13px; margin: 0 0 16px; }
+
+        /* ===== Botões e campos ===== */
+        label { display: block; margin: 0 0 6px; color: var(--text-dim); font-size: 14px; }
+        input {
+            width: 100%; padding: 14px; background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+            color: white; font-size: 18px; font-family: inherit; outline: none; transition: border-color .3s; letter-spacing: .5px;
+        }
+        input:focus { border-color: var(--primary-light); }
+        input.invalido { border-color: var(--erro); }
+        .btn {
+            width: 100%; padding: 16px; margin: 0; border: none; border-radius: 12px; cursor: pointer; display: block;
+            background: linear-gradient(180deg, #27ad79, #209869); box-shadow: 0 6px 16px rgba(32,152,105,0.35);
+            color: white; font-weight: bold; font-size: 15px; font-family: inherit; transition: transform .25s, background .3s;
+            text-decoration: none; text-align: center; min-height: 52px;
+        }
+        .btn:hover { background: linear-gradient(180deg, #34dc9b, #26b77f); transform: translateY(-2px); }
+        .btn-contorno { background: transparent; border: 2px solid var(--primary); box-shadow: none; color: #fff; padding: 13px; }
+        .btn-contorno:hover { background: var(--primary); }
+        .btn-ouro { background: linear-gradient(180deg, #fff0a6, #e8bb3a); color: #3a2a00; box-shadow: 0 6px 16px rgba(232,187,58,0.25); }
+        .btn-ouro:hover { background: linear-gradient(180deg, #fff6c4, #f1c64a); }
+        .btn-admin { background: transparent; border: none; box-shadow: none; color: var(--text-dim); font-size: 11px; font-weight: 400; padding: 8px; min-height: 0; width: auto; display: inline-block; opacity: .35; transition: opacity .3s; }
+        .btn-admin:hover, .btn-admin:focus-visible { background: transparent; transform: none; opacity: .9; }
+
+        .sec-tit { margin: 22px 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--text-dim); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .sec-tit .pill { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--primary-light); font-weight: 700; background: rgba(38,208,139,0.12); border: 1px solid rgba(38,208,139,0.4); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+
+        /* ===== Topo: conferir + resumo ===== */
+        .topo { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+        .painel { min-width: 0; padding: 16px; border-radius: 18px; border: 1px solid #334155; background: rgba(255,255,255,0.03); }
+        .conf-linha { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); margin-top: 2px; }
+        .conf-acoes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        #sorteados { text-align: center; font-weight: 800; letter-spacing: 1px; }
+        .dica { color: var(--text-dim); font-size: 12.5px; margin: 10px 0 0; text-align: center; }
+        .sort-linha { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.07); text-align: center; }
+        .sort-linha small { display: block; color: var(--text-dim); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 8px; }
+        .sort-bolas { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .sort-bolas .n { width: 40px; height: 40px; font-size: 16px; }
+
+        .premio {
+            display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: center;
+            background: rgba(243,201,79,0.10); border: 1px solid rgba(243,201,79,0.45); border-radius: 14px; padding: 12px 16px;
+        }
+        .premio small { display: block; color: var(--text-dim); font-size: 12px; margin-bottom: 2px; }
+        .premio strong { display: block; color: var(--ouro); font-size: 26px; font-weight: 800; line-height: 1.1; }
+        .premio-b { padding-top: 10px; border-top: 1px solid rgba(243,201,79,0.25); }
+        .premio-b b { display: block; color: var(--primary-light); font-size: 20px; font-weight: 800; line-height: 1.1; }
+        .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+        .stats > div { min-width: 0; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 10px 4px; text-align: center; transition: border-color .4s, box-shadow .4s; }
+        .stats b { display: block; font-size: 20px; line-height: 1.1; overflow-wrap: anywhere; }
+        .stats small { display: block; font-size: 10.5px; color: var(--text-dim); margin-top: 3px; }
+        .stats .pend b { color: var(--ouro); }
+        .stats .conf b { color: var(--primary-light); }
+        .stats .largo { grid-column: 1 / -1; padding: 10px 12px; }
+        .stats .largo b { font-size: 16px; color: var(--text-dim); }
+        .stats .largo small { margin: 0 0 3px; }
+        .winner-mode { border-color: var(--ouro) !important; box-shadow: 0 0 24px rgba(243,201,79,0.35); animation: pulse-winner 1.6s ease-in-out infinite; }
+        .winner-mode b { color: var(--ouro) !important; }
+        @keyframes pulse-winner { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
+
+        /* ===== Bolinhas (mesmo padrão do espelho) ===== */
+        .n {
+            display: grid; place-items: center; line-height: 1; text-align: center; border-radius: 50%; aspect-ratio: 1;
+            font-size: 13px; font-weight: 800; color: #04281a; font-variant-numeric: tabular-nums;
+            background: radial-gradient(circle at 35% 28%, #7af0bb, #22a874 62%, #137a53); box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+            transition: background .4s, color .4s, box-shadow .4s;
+        }
+        .n.ouro { color: #3a2a00; background: radial-gradient(circle at 35% 28%, #fff0a6, #e8bb3a 62%, #b8901f); }
+        .nums { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; min-width: 0; }
+        .nums .n { justify-self: center; width: 100%; max-width: 44px; }
+        .n.hit { box-shadow: 0 0 0 2px rgba(255,255,255,0.9), 0 0 12px rgba(38,208,139,0.75); }
+        .n.miss { color: #94a3b8; background: radial-gradient(circle at 35% 28%, #4a596f, #334155 70%); box-shadow: none; }
+        @supports (width: 1cqi) {
+            .nums { gap: clamp(2px, 1.6cqi, 8px); }
+            .nums .n { font-size: clamp(9px, 4.6cqi, 17px); }
         }
 
-        .container { max-width: 1100px; margin: 0 auto; width: 100%; }
+        /* ===== Resultado ===== */
+        .tiles { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); margin-top: 10px; }
+        .tile { min-width: 0; padding: 14px 16px; border-radius: 16px; border: 1px solid #334155; background: rgba(255,255,255,0.03); }
+        .tile h4 { margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); }
+        .tile .big { font-size: 28px; font-weight: 900; line-height: 1.1; }
+        .tile .big small { font-size: 13px; font-weight: 700; color: var(--text-dim); margin-left: 4px; }
+        .tile .sub { margin: 4px 0 10px; font-size: 12.5px; color: var(--text-dim); }
+        .tile ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+        .tile li { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(10,18,34,0.42); border-radius: 10px; padding: 7px 10px; font-size: 13px; min-width: 0; }
+        .tile li span { min-width: 0; overflow-wrap: anywhere; }
+        .tile li em { font-style: normal; color: var(--text-dim); font-size: 12px; white-space: nowrap; }
+        .tile .mais { margin-top: 8px; font-size: 12px; color: var(--text-dim); text-align: center; }
+        .tile.geral { border-color: rgba(38,208,139,0.45); background: rgba(38,208,139,0.07); }
+        .tile.geral .big { color: var(--primary-light); }
+        .tile.pagos .big { color: var(--text); }
+        .tile.oficial { border-color: rgba(243,201,79,0.55); background: radial-gradient(circle at 100% 0%, rgba(243,201,79,0.16), rgba(243,201,79,0) 55%), rgba(243,201,79,0.06); }
+        .tile.oficial .big { color: var(--ouro); }
+        .tile.oficial.vazio { border-color: #334155; background: rgba(255,255,255,0.03); }
+        .tile.oficial.vazio .big { color: var(--text-dim); }
+        .tile.oficial.ganhou { box-shadow: 0 0 26px rgba(243,201,79,0.30); }
+        .tile .win-bolas { margin: 2px 0 10px; }
+        .premio-sec { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); }
+        .premio-sec-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+        .premio-sec-cab b { font-size: 13px; letter-spacing: .8px; text-transform: uppercase; }
+        .premio-sec-cab span { color: var(--text-dim); font-size: 12px; }
+        .premio-sec-cab span.tem { color: var(--primary-light); font-weight: 800; }
+        .tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+        .tag.empate { color: var(--ouro); background: rgba(243,201,79,0.14); border: 1px solid rgba(243,201,79,0.6); }
+        .tag.pend { color: var(--ouro); background: rgba(243,201,79,0.14); border: 1px solid rgba(243,201,79,0.6); }
+        .tag.pago { color: var(--primary-light); background: rgba(38,208,139,0.16); border: 1px solid rgba(38,208,139,0.7); }
+        .tag.venc { color: #3a2a00; background: linear-gradient(180deg, #fff0a6, #e8bb3a); border: 1px solid #e8bb3a; }
+        .tag.melhor { color: var(--primary-light); background: rgba(38,208,139,0.16); border: 1px solid rgba(38,208,139,0.7); }
+        .tag.sena { color: #3a2a00; background: linear-gradient(180deg, #fff0a6, #e8bb3a); border: 1px solid #e8bb3a; }
+        .tag.quina { color: var(--ouro); background: rgba(243,201,79,0.14); border: 1px solid rgba(243,201,79,0.6); }
+        .tag.quadra { color: var(--primary-light); background: rgba(38,208,139,0.14); border: 1px solid rgba(38,208,139,0.6); }
 
-        /* --- CABEÇALHO --- */
-        .header {
-            position: relative;
-            background: #111827;
-            padding: 60px 20px;
-            border-radius: 24px;
-            text-align: center;
-            margin-bottom: 25px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        .rf { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
+        .rank-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+        .rank-cab h3 { margin: 0; font-size: 15px; }
+        .seg { display: inline-flex; background: #0f172a; border: 1px solid #334155; border-radius: 999px; padding: 3px; gap: 2px; }
+        .seg button { border: none; background: transparent; color: var(--text-dim); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px; cursor: pointer; min-height: 34px; }
+        .seg button.on { background: rgba(38,208,139,0.16); color: var(--primary-light); }
+        .rank-linhas { display: grid; gap: 6px; }
+        .rk { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(10,18,34,0.42); border: 1px solid rgba(255,255,255,0.06); }
+        .rk .pos { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 800; background: #0f172a; border: 1px solid #334155; color: var(--text-dim); }
+        .rk.top .pos { color: #3a2a00; background: linear-gradient(180deg, #fff0a6, #e8bb3a); border-color: #e8bb3a; }
+        .rk.top { border-color: rgba(243,201,79,0.5); background: rgba(243,201,79,0.07); }
+        .rk .quem { min-width: 0; }
+        .rk .quem strong { display: block; font-size: 14.5px; overflow-wrap: anywhere; }
+        .rk .quem small { display: block; color: var(--text-dim); font-size: 12px; margin-top: 2px; }
+        .rk .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+        .rk .res { display: flex; align-items: center; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+        .rk .ac { font-size: 15px; font-weight: 800; white-space: nowrap; }
+        .rk .ac small { font-size: 11px; color: var(--text-dim); font-weight: 600; }
+        .rk.pendente { opacity: .62; }
+        .rk-mais { margin-top: 10px; }
+        .rk-mais .btn { padding: 11px; min-height: 44px; font-size: 13px; }
+        .vazio-msg { text-align: center; padding: 18px 12px; color: var(--text-dim); font-size: 14px; border: 1px dashed #334155; border-radius: 14px; }
+
+        /* ===== Jogos ===== */
+        .filtros { display: grid; gap: 10px; margin-bottom: 14px; }
+        .filtros input { max-width: 420px; }
+        .filtros .seg { justify-self: start; max-width: 100%; }
+        .filtros .seg button { padding: 7px 12px; white-space: nowrap; }
+        .filtros input { font-size: 16px; padding: 12px 14px; }
+        .grade { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+        .participante { margin-bottom: 36px; padding: 14px; border-radius: 22px; border: 1px solid #334155; background: rgba(255,255,255,0.025); box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+        .participante:last-child { margin-bottom: 0; }
+        .part-cab { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; padding: 0 0 12px; border-bottom: 2px solid rgba(38,208,139,0.35); }
+        .part-ini { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; font-weight: 900; color: #3a2a00; background: linear-gradient(180deg, #fff0a6, #e8bb3a); box-shadow: 0 3px 8px rgba(0,0,0,0.35); }
+        .part-cab h3 { margin: 0; font-size: 19px; font-weight: 800; overflow-wrap: anywhere; min-width: 0; flex: 1 1 140px; }
+        .part-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--text-dim); }
+        .estado { text-align: center; padding: 40px 12px; color: var(--primary-light); font-weight: 700; }
+        .estado.erro { color: var(--erro); }
+
+        .cota {
+            position: relative; overflow: clip; min-width: 0; padding: 14px 14px 14px 18px;
+            border-radius: 16px; border: 1px solid rgba(38,208,139,0.30);
+            background: radial-gradient(circle at 100% 0%, rgba(243,201,79,0.12), rgba(243,201,79,0) 50%), linear-gradient(135deg, #1b4a43 0%, #17324a 45%, #11203a 100%);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+            container-type: inline-size;
+        }
+        .cota::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--primary-light); }
+        .cota.pendente::before { background: var(--ouro); }
+        .cota-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .cota-id { min-width: 0; }
+        .cota-id small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; color: var(--primary-light); }
+        .cota-id small::before { content: "‹ "; color: var(--ouro); }
+        .cota-id small::after { content: " ›"; color: var(--ouro); }
+        .cota-id strong { display: block; font-size: 16px; margin-top: 2px; overflow-wrap: anywhere; line-height: 1.25; }
+        .cota-id .reg { display: block; margin-top: 3px; font-size: 12px; font-weight: 700; color: var(--ouro); font-variant-numeric: tabular-nums; }
+        .cota-corpo { display: grid; gap: 8px; }
+        .jogo { min-width: 0; padding: 9px 10px 10px; border-radius: 12px; background: rgba(10,18,34,0.42); border: 1px solid rgba(255,255,255,0.10); }
+        .jogo-cab { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; min-height: 22px; }
+        .jogo-cab b { font-size: 12px; letter-spacing: 1px; color: var(--primary-light); margin-right: auto; }
+        .jogo-cab .ac { font-size: 12px; font-weight: 800; color: var(--text-dim); white-space: nowrap; }
+        .jogo.q4 { border-color: rgba(38,208,139,0.6); }
+        .jogo.q5 { border-color: rgba(243,201,79,0.7); background: rgba(243,201,79,0.07); }
+        .jogo.q6 { border-color: var(--ouro); background: rgba(243,201,79,0.12); }
+        .jogo.q4 .ac, .jogo.q5 .ac, .jogo.q6 .ac { color: var(--text); }
+        .jogo.melhor { box-shadow: 0 0 0 1px rgba(38,208,139,0.55), 0 0 14px rgba(38,208,139,0.22); }
+        .jogo.venc { box-shadow: 0 0 0 1px var(--ouro), 0 0 18px rgba(243,201,79,0.45); animation: pulse-winner 1.8s ease-in-out infinite; }
+
+        /* Pendente: conteúdo discreto + selo sobreposto (números continuam legíveis) */
+        .cota.pendente { border-color: rgba(148,163,184,0.25); background: linear-gradient(135deg, #2a3038 0%, #232a35 45%, #1b212c 100%); box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+        .cota.pendente .cota-topo { border-bottom-color: rgba(255,255,255,0.05); }
+        /* X discreto sobre a área dos jogos de cotas pendentes */
+        .cota.pendente::after {
+            content: ""; position: absolute; z-index: 1; pointer-events: none;
+            left: 22px; right: 14px; top: 76px; bottom: 14px; opacity: .2;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M3 3L97 97M97 3L3 97' fill='none' stroke='%23e2e8f0' stroke-width='60' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+        }
+        .cota.pendente .cota-corpo, .cota.pendente .cota-id { opacity: .36; filter: grayscale(1) blur(.7px); }
+        .selo-pend {
+            position: absolute; z-index: 2; top: 12px; right: 12px; transform: rotate(-4deg); pointer-events: none;
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 10px;
+            font-size: 12px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: var(--ouro);
+            background: rgba(15,23,42,0.88); border: 1px solid var(--ouro); box-shadow: 0 4px 14px rgba(0,0,0,0.45);
         }
 
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 200vmax; height: 200vmax;
-            background: conic-gradient(from 0deg, transparent, var(--primary-glow), transparent 40%);
-            animation: rotate 15s linear infinite;
-            transform: translate(-50%, -50%);
-            z-index: 0;
-            pointer-events: none;
+        /* ===== Toast, modal, celebração ===== */
+        .toast {
+            position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); opacity: 0;
+            background: #0f172a; border: 1px solid var(--erro); color: var(--text); padding: 12px 18px;
+            border-radius: 12px; font-size: 14px; width: max-content; max-width: calc(100vw - 32px);
+            text-align: center; transition: .3s; pointer-events: none; z-index: 30;
         }
-
-        @keyframes rotate {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-
-        .header-content { position: relative; z-index: 1; }
-        .header h1 { 
-            font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900; letter-spacing: -2px;
-            background: linear-gradient(to bottom, #fff 40%, #94a3b8);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
-        }
-
-        .prize-box {
-            display: inline-block;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
-            padding: 15px 35px; border-radius: 100px;
-            border: 1px solid rgba(241, 196, 15, 0.3);
-        }
-
-        .prize-value { font-size: clamp(1.3rem, 4vw, 2.2rem); font-weight: 900; color: var(--gold); display: block; }
-
-        /* --- BUSCA E AÇÕES --- */
-        .search-card {
-            background: var(--card-bg); padding: 25px; border-radius: 20px;
-            margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .input-group { display: flex; gap: 12px; max-width: 800px; margin: 0 auto; }
-
-        input[type="text"] {
-            flex: 1; background: #0b0f1a; border: 2px solid #334155;
-            color: white; padding: 18px; border-radius: 14px; font-size: 1.1rem;
-            text-align: center; transition: 0.3s;
-        }
-        input[type="text"]:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 20px var(--primary-glow); }
-
-        .btn-check {
-            background: var(--primary); color: #0b0f1a; border: none;
-            padding: 0 30px; border-radius: 14px; font-weight: 900;
-            cursor: pointer; transition: 0.3s;
-            display: flex; align-items: center; justify-content: center;
-            text-transform: uppercase;
-            min-height: 56px;
-        }
-
-        /* BOTÃO DE APOSTA CHAMATIVO */
-        .action-area {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .btn-bet {
-            display: inline-block;
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            color: var(--primary);
-            text-decoration: none;
-            padding: 18px 40px;
-            border-radius: 16px;
-            font-weight: 900;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            border: 2px solid var(--primary);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
-            animation: pulse-button 2s infinite;
-        }
-
-        .btn-bet:hover {
-            background: var(--primary);
-            color: #0b0f1a;
-            transform: scale(1.05);
-            box-shadow: 0 0 30px var(--primary-glow);
-        }
-
-        @keyframes pulse-button {
-            0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(0, 255, 136, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
-        }
-
-        /* --- STATS --- */
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 25px; }
-        .stat-card {
-            background: var(--card-bg); padding: 20px; border-radius: 20px;
-            text-align: center; border: 1px solid rgba(255,255,255,0.05); transition: 0.5s;
-        }
-
-        .stat-card h4 { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px; }
-        .stat-card .val { font-size: 1.1rem; font-weight: 800; }
-
-        .winner-mode { 
-            border: 2px solid var(--gold) !important; 
-            box-shadow: 0 0 25px var(--gold-glow) !important;
-            animation: pulse-winner 1.5s infinite !important; 
-        }
-
-        /* --- LISTA DE JOGOS --- */
-        .player-card {
-            position: relative;
-            background: var(--card-bg); border-radius: 22px;
-            padding: 25px 15px; 
-            margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .status-pendente {
-            opacity: 0.3;
-            filter: grayscale(1);
-            pointer-events: none;
-        }
-        .msg-pendente {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) rotate(-5deg);
-            background: rgba(255, 0, 0, 0.8);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 900;
-            font-size: 1rem;
-            z-index: 10;
-            white-space: nowrap;
-            border: 2px solid white;
-            display: none;
-        }
-        .player-card.status-pendente .msg-pendente { display: block; }
-
-        .player-name {
-            font-size: 1.3rem; font-weight: 800; color: var(--primary);
-            margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
-            padding-left: 5px;
-        }
-        .player-name::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.05); }
-
-        .games-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-            gap: 15px;
-            width: 100%;
-        }
-
-        .game-item {
-            background: rgba(0,0,0,0.25); 
-            padding: 15px; 
-            border-radius: 18px;
-            text-align: center; 
-            border: 1px solid rgba(255,255,255,0.03); 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: 0.3s;
-            width: 100%; 
-        }
-
-        .game-quadra {
-            border: 2px solid #00d2ff !important;
-            background: rgba(0, 210, 255, 0.1) !important;
-            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
-        }
-        .game-quina {
-            border: 2px solid #bd00ff !important;
-            background: rgba(189, 0, 255, 0.1) !important;
-            box-shadow: 0 0 20px rgba(189, 0, 255, 0.4);
-            animation: pulse-winner 2s infinite;
-        }
-        .game-sena {
-            border: 3px solid var(--gold) !important;
-            background: rgba(241, 196, 15, 0.2) !important;
-            box-shadow: 0 0 30px var(--gold-glow);
-            animation: pulse-winner 1.5s infinite;
-        }
-
-        @keyframes pulse-winner {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.02); }
-            100% { transform: scale(1); }
-        }
-
-        .badge-premio {
-            font-size: 0.6rem; padding: 2px 8px; border-radius: 10px;
-            margin-top: 5px; display: inline-block; text-transform: uppercase; font-weight: 900;
-        }
-        .badge-quadra { background: #00d2ff; color: #000; }
-        .badge-quina { background: #bd00ff; color: #fff; }
-        .badge-sena { background: var(--gold); color: #000; }
-
-        .balls { display: flex; gap: 6px; justify-content: center; margin: 10px 0; flex-wrap: wrap; }
-        .ball {
-            width: 32px; height: 32px; border-radius: 50%;
-            background: #2d3748; color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.75rem; font-weight: 800; flex-shrink: 0; 
-        }
-        .ball.hit { background: var(--primary); color: #000; box-shadow: 0 0 10px rgba(0, 255, 136, 0.4); }
-        .ball.miss { opacity: 0.15; }
-
-        @media (max-width: 768px) {
-            .player-card { padding: 20px 10px; } 
-            .input-group { flex-direction: column; gap: 15px; }
-            .stats-grid { grid-template-columns: 1fr; gap: 10px; }
-            .games-grid { grid-template-columns: 1fr; gap: 12px; }
-            .ball { width: 28px; height: 28px; font-size: 0.7rem; }
-        }
-
-        footer { text-align: center; padding: 40px; margin-top: 30px; }
-        .btn-audit {
-            background:none; border:1px solid #334155; color:#555; 
-            padding:8px 20px; border-radius:20px; cursor:pointer; 
-            margin-top:15px; font-size:11px;
-        }
-
-        /* --- OVERLAY DE CELEBRAÇÃO RADIANTE --- */
-        #celebration-overlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 10000;
-            background: rgba(0, 0, 0, 0.9);
-            backdrop-filter: blur(12px);
-        }
-
-        .celebration-box {
-            text-align: center;
-            animation: popUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            padding: 20px;
-        }
-
+        .toast.ok { border-color: var(--primary-light); }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .modal-fundo { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(2,6,23,0.78); backdrop-filter: blur(6px); }
+        .modal { width: 100%; max-width: 520px; max-height: 86dvh; overflow: auto; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+        .modal-rank { max-width: 640px; }
+        .modal h3 { margin: 0 0 12px; font-size: 18px; }
+        .rep { background: rgba(10,18,34,0.42); border: 1px solid rgba(243,201,79,0.4); border-radius: 12px; padding: 10px; margin-bottom: 8px; container-type: inline-size; }
+        .rep p { margin: 8px 0 0; font-size: 13px; color: var(--text-dim); overflow-wrap: anywhere; }
+        .modal .btn { margin-top: 12px; }
+        #celebration-overlay { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 10000; background: rgba(0,0,0,0.9); backdrop-filter: blur(12px); cursor: pointer; }
+        .celebration-box { text-align: center; animation: popUp .8s cubic-bezier(0.175, 0.885, 0.32, 1.275); padding: 20px; }
         .celebration-box h2 {
-            font-size: clamp(2.5rem, 10vw, 5rem);
-            font-weight: 900;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            
-            /* Efeito Radiante / Gradiente Animado */
-            background: linear-gradient(90deg, #fff, #f1c40f, #ff8800, #f1c40f, #fff);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 2s linear infinite, glowPulse 1.5s ease-in-out infinite;
-            
-            filter: drop-shadow(0 0 20px rgba(241, 196, 15, 0.6));
-            letter-spacing: -2px;
+            font-size: clamp(2.5rem, 10vw, 5rem); font-weight: 900; text-transform: uppercase; margin: 0 0 10px; letter-spacing: -2px;
+            background: linear-gradient(90deg, #fff, #f3c94f, #ff8800, #f3c94f, #fff); background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 2s linear infinite, glowPulse 1.5s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(243,201,79,0.6));
         }
+        .celebration-box p { font-size: clamp(1.2rem, 4vw, 2rem); color: white; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; opacity: .9; margin: 0; }
+        @keyframes shine { to { background-position: 200% center; } }
+        @keyframes glowPulse { 0%, 100% { filter: drop-shadow(0 0 15px rgba(243,201,79,0.4)); transform: scale(1); } 50% { filter: drop-shadow(0 0 35px rgba(243,201,79,0.9)); transform: scale(1.05); } }
+        @keyframes popUp { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-        .celebration-box p {
-            font-size: clamp(1.2rem, 4vw, 2rem);
-            color: white;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            opacity: 0.9;
-        }
+        footer { margin-top: 26px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 14px; text-align: center; }
+        footer p { color: var(--text-dim); font-size: 0.75rem; margin: 0 0 6px; }
 
-        @keyframes shine {
-            to { background-position: 200% center; }
+        /* ===== Celular pequeno ===== */
+        @media (max-width: 440px) {
+            .premio strong { font-size: 22px; }
+            .stats b { font-size: 18px; }
+            .rk { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 8px; }
+            .rk .pos { width: 30px; height: 30px; font-size: 13px; }
         }
-
-        @keyframes glowPulse {
-            0%, 100% { filter: drop-shadow(0 0 15px rgba(241, 196, 15, 0.4)); transform: scale(1); }
-            50% { filter: drop-shadow(0 0 35px rgba(241, 196, 15, 0.9)); transform: scale(1.05); }
+        /* ===== Tablet ===== */
+        @media (min-width: 540px) {
+            .premio { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+            .premio-b { padding: 0 0 0 16px; border-top: 0; border-left: 1px solid rgba(243,201,79,0.25); }
         }
-
-        @keyframes popUp {
-            from { transform: scale(0); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        @media (min-width: 700px) {
+            body { padding: 32px; }
+            .container { padding: 36px 32px; }
+            .conf-acoes { grid-template-columns: 1fr 1fr; }
+            .stats b { font-size: 24px; }
+            .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .filtros { grid-template-columns: minmax(0, 360px) auto; align-items: center; gap: 14px; }
+            .grade { gap: 14px; }
         }
+        /* ===== Computador ===== */
+        @media (min-width: 960px) {
+            .topo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
+            .painel { padding: 20px 24px; }
+            .premio strong { font-size: 30px; }
+            .premio b { font-size: 24px; }
+            .stats { gap: 12px; }
+            .stats > div { padding: 14px 6px; }
+            .stats small { font-size: 12px; }
+            .rk { grid-template-columns: 48px minmax(0, 1fr) auto; padding: 10px 14px; }
+            .tile { padding: 18px 20px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .winner-mode, .jogo.venc, h1.marca::before, .estrela { animation: none; } }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <header class="header">
-        <div class="header-content">
-            <h1>BOLÃO MEGA DA VIRADA 2025/26</h1>
-            <div class="prize-box">
-                <span class="prize-value">R$ 1.000.000.000,00</span>
+<div class="container" id="app">
+    <h1 class="marca" aria-label="Bolão Mega Sena">
+        <span class="marca-texto">
+            <svg class="estrela e1" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3Z"/></svg>
+            <span class="marca-nome">Bolão</span>
+            <span class="marca-sub">Mega Sena</span>
+            <svg class="estrela e2" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3Z"/></svg>
+        </span>
+    </h1>
+    <p class="subtitle">Conferência · Mega da Virada 2026/27</p>
+
+    <section class="topo">
+        <div class="painel">
+            <h2>Conferir resultado</h2>
+            <label for="sorteados">Números sorteados</label>
+            <div class="conf-linha">
+                <input type="text" id="sorteados" placeholder="Ex: 01 02 03 04 05 06" inputmode="search" autocomplete="off" aria-describedby="dicaSorteio">
+                <div class="conf-acoes">
+                    <button type="button" class="btn btn-ouro" id="btnConferir">📊 CONFERIR RESULTADO</button>
+                    <button type="button" class="btn btn-contorno" id="btnLimpar">LIMPAR</button>
+                </div>
+            </div>
+            <p class="dica" id="dicaSorteio">Digite as 6 dezenas sorteadas, separadas por espaço, vírgula ou hífen.</p>
+            <div class="sort-linha" id="sortLinha" hidden>
+                <small>Dezenas sorteadas</small>
+                <div class="sort-bolas" id="sortBolas"></div>
+            </div>
+            <a class="btn" style="margin-top:14px" href="https://maciiellucas.github.io/bolao/" target="_self">🍀 FAZER OUTRA APOSTA</a>
+        </div>
+
+        <div class="painel">
+            <div class="premio">
+                <div class="premio-a"><small>Prêmio estimado</small><strong>R$ 1.000.000.000,00</strong></div>
+                <div class="premio-b"><small>Prêmio p/ cota</small><b id="premioIndividual">R$ 0,00</b></div>
+            </div>
+            <div class="stats">
+                <div><b id="stPart">--</b><small>Participantes</small></div>
+                <div><b id="totalPessoas">--</b><small>Cotas ativas</small></div>
+                <div class="largo" id="cardGanhador"><small>Jogo ganhador</small><b id="nomeGanhadores">Nenhum</b></div>
             </div>
         </div>
-    </header>
+    </section>
 
-    <div class="search-card">
-        <div class="input-group">
-            <input type="text" id="sorteados" placeholder="Ex: 01 02 03 04 05 06" inputmode="search">
-            <button class="btn-check" onclick="conferir()">Conferir Resultado</button>
+    <!-- RESULTADO (aparece depois de conferir) -->
+    <section id="resultado" hidden>
+        <div class="sec-tit"><span>Resultado da conferência</span><span class="pill" id="resPill"></span></div>
+        <div class="stats" id="resStats" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0">
+            <div><b id="rsMaior">0</b><small>Maior nº de acertos</small></div>
+            <div><b id="rsQtd">0</b><small>Jogos no melhor resultado</small></div>
+            <div class="conf"><b id="rsMaiorPago">0</b><small>Maior entre os pagos</small></div>
         </div>
+        <div class="tiles" id="tiles"></div>
+
+        <div class="rf">
+            <div class="painel">
+                <div class="rank-cab">
+                    <h3>Ranking de jogos</h3>
+                    <div class="seg seg-rk" id="segRank" role="group" aria-label="Filtro do ranking">
+                        <button type="button" data-rk="todos" class="on">Todos</button>
+                        <button type="button" data-rk="pagos">Somente pagos</button>
+                    </div>
+                </div>
+                <div class="rank-linhas" id="rankLinhas"></div>
+                <div class="rk-mais" id="rkMais" hidden></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JOGOS -->
+    <div class="sec-tit"><span>Todos os jogos</span><span class="pill" id="qtdExibidas"></span></div>
+    <div class="filtros">
+        <input type="search" id="busca" placeholder="Buscar participante" autocomplete="off" aria-label="Buscar participante">
     </div>
-
-    <div class="action-area">
-        <a href="https://maciiellucas.github.io/bolao/" class="btn-bet" target="_self">FAZER OUTRA APOSTA</a>
-    </div>
-
-    <div class="stats-grid">
-        <div class="stat-card">
-            <h4>Cotas Ativas</h4>
-            <div class="val" id="totalPessoas">--</div>
-        </div>
-        <div class="stat-card">
-            <h4>Prêmio p/ Cota</h4>
-            <div class="val" id="premioIndividual" style="color: var(--primary)">R$ 0,00</div>
-        </div>
-        <div class="stat-card" id="cardGanhador">
-            <h4>JOGO GANHADOR</h4>
-            <div class="val" id="nomeGanhadores" style="color: var(--gold);">Nenhum</div>
-        </div>
-    </div>
-
     <div id="displayJogos"></div>
+
+    <footer>
+        <p>&copy; 2025 | Maciel Poppe</p>
+        <button type="button" class="btn btn-admin" id="btnAudit">CONFERIR JOGOS REPETIDOS</button>
+    </footer>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="auditoria" class="modal-fundo" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="audTit">
+        <h3 id="audTit">Jogos repetidos</h3>
+        <div id="audCorpo"></div>
+        <button type="button" class="btn btn-contorno" id="audFechar">FECHAR</button>
+    </div>
+</div>
+<div id="rankModal" class="modal-fundo" hidden>
+    <div class="modal modal-rank" role="dialog" aria-modal="true" aria-labelledby="rkModalTit">
+        <div class="rank-cab">
+            <div><h3 id="rkModalTit" style="margin:0">Ranking completo</h3><small id="rkModalSub" style="color:var(--text-dim)"></small></div>
+            <div class="seg seg-rk" role="group" aria-label="Filtro do ranking">
+                <button type="button" data-rk="todos" class="on">Todos</button>
+                <button type="button" data-rk="pagos">Somente pagos</button>
+            </div>
+        </div>
+        <div class="rank-linhas" id="rkModalLinhas"></div>
+        <button type="button" class="btn btn-contorno" id="rkFechar">FECHAR</button>
+    </div>
+</div>
 <div id="celebration-overlay">
     <div class="celebration-box">
         <h2>SENA DETECTADA!</h2>
@@ -380,183 +429,370 @@
     </div>
 </div>
 
-<footer>
-    <p style="color: var(--text-dim); font-size: 0.8rem;">&copy; 2025 | Maciel Poppe</p>
-    <button class="btn-audit" onclick="runAudit()">CONFERIR JOGOS REPETIDOS</button>
-</footer>
-
 <script>
 const PREMIO_ESTIMADO = 1000000000;
-const API_URL = "https://script.google.com/macros/s/AKfycbxPKDQdjw1LjGUDBNy75bwCkRj3wcWVKFBiyO5BSTa2jnjtGL7L4Yf5oqSVMsk5tqmqlA/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzilkVriSoMAl0S1ynGwdknMgK61bnEp_EtlHgJBzvY0FxeVcGX0NlkY-SxCZv1-IbF6g/exec";
+const JOGOS_POR_COTA = 3;   // regra do bolão: 1 cota = 3 jogos (usada se a planilha não informar)
+const LIMITE_RANKING = 10;
 
-let DADOS_DINAMICOS = [];
+let GRUPOS = [];            // um item por participante (telefone): { chave, nome, cotas:[...] }
+let DADOS_DINAMICOS = [];   // uma entrada por cota: { nome, cota, jogos:[[...]], pago }
+let TODOS = [];             // um item por jogo: { nome, cota, jn, nums, pago, ac }
+let SORTEADOS = [];
+let filtroTxt = '';
+let SEQ = 0;
+let rankModo = 'todos';
 
+const $ = id => document.getElementById(id);
+const pad2 = n => String(n).padStart(2, '0');
+const pad3 = n => String(n).padStart(3, '0');
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const plural = (n, s, p) => n === 1 ? s : p;
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+let toastTimer;
+function toast(msg, ok) {
+    const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (ok ? ' ok' : '');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ------------------------- Carga de dados ------------------------- */
 async function carregarDados() {
-    const display = document.getElementById('displayJogos');
-    display.innerHTML = "<p style='text-align:center; color:var(--primary); padding:40px;'>Carregando...</p>";
-
+    const display = $('displayJogos');
+    display.innerHTML = '<div class="estado">Carregando jogos...</div>';
     try {
         const response = await fetch(API_URL);
         const data = await response.json();
+        if (!Array.isArray(data)) throw new Error((data && data.error) ? data.error : 'Resposta inválida do servidor');
 
-        let listaFinal = [];
-
+        // 1) Cada linha da planilha vira uma ou mais cotas, já ligadas ao participante.
+        //    Vínculo = telefone (campo "grupo" enviado pelo servidor). Se o servidor ainda for
+        //    a versão antiga, usa o nome como alternativa.
+        SEQ = 0;
+        const grupos = new Map();
         data.forEach(item => {
             if (!item.jogos) return;
-
-            const statusLimpo = String(item.status || "").trim().toLowerCase();
-            const estaPago = (statusLimpo === "pago");
-
-            const todosJogosDaLinha = item.jogos.split('|').map(j => 
+            const statusLimpo = String(item.status || '').trim().toLowerCase();
+            const estaPago = (statusLimpo === 'pago');
+            const todosJogosDaLinha = String(item.jogos).split('|').map(j =>
                 j.trim().split(/[- ]+/).map(Number).filter(n => !isNaN(n) && n > 0)
             ).filter(j => j.length > 0);
 
-            for (let i = 0; i < todosJogosDaLinha.length; i += 5) {
-                const fatiaDeJogos = todosJogosDaLinha.slice(i, i + 5);
-                const cotaNumero = (i / 5) + 1;
-                
-                listaFinal.push({
-                    nome: todosJogosDaLinha.length > 5 ? `${item.nome} (${cotaNumero})` : item.nome,
-                    jogos: fatiaDeJogos,
-                    pago: estaPago 
-                });
+            const nCotas = parseInt(item.cotas, 10);
+            const porCota = (nCotas > 0 && todosJogosDaLinha.length % nCotas === 0) ? todosJogosDaLinha.length / nCotas : JOGOS_POR_COTA;
+            const nome = String(item.nome || '').trim() || 'Sem nome';
+            let dataReg = item.data ? new Date(item.data) : null;
+            if (dataReg && isNaN(dataReg)) dataReg = null;
+            const chave = item.grupo ? 'tel:' + item.grupo : 'nome:' + norm(nome);
+
+            if (!grupos.has(chave)) grupos.set(chave, { chave, nome, nomeData: dataReg, cotas: [] });
+            const gp = grupos.get(chave);
+            // o nome exibido é o do primeiro registro da pessoa
+            if (dataReg && (!gp.nomeData || dataReg < gp.nomeData)) { gp.nome = nome; gp.nomeData = dataReg; }
+
+            for (let i = 0; i < todosJogosDaLinha.length; i += porCota) {
+                gp.cotas.push({ chave, nome, digitado: nome, jogos: todosJogosDaLinha.slice(i, i + porCota), pago: estaPago, data: dataReg, seq: SEQ++ });
             }
         });
 
-        DADOS_DINAMICOS = listaFinal.sort((a, b) => a.nome.localeCompare(b.nome));
+        // 2) Dentro de cada participante: ordem cronológica de registro (empate/sem data → ordem da planilha)
+        //    e numeração das cotas nessa sequência.
+        const t = c => c.data ? c.data.getTime() : Infinity;
+        GRUPOS = Array.from(grupos.values());
+        GRUPOS.forEach(gp => {
+            gp.cotas.sort((a, b) => (t(a) === t(b) ? 0 : t(a) < t(b) ? -1 : 1) || a.seq - b.seq);
+            gp.cotas.forEach((c, i) => { c.cota = i + 1; c.nome = gp.nome; });
+        });
 
-        document.getElementById('totalPessoas').innerText = DADOS_DINAMICOS.length;
-        document.getElementById('premioIndividual').innerText = `R$ ${(PREMIO_ESTIMADO / DADOS_DINAMICOS.length).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
-        
-        desenhar();
+        // 3) Participantes em ordem alfabética (A–Z)
+        GRUPOS.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }) || a.chave.localeCompare(b.chave));
+        DADOS_DINAMICOS = GRUPOS.flatMap(gp => gp.cotas);
+        avaliar();
 
+        $('totalPessoas').innerText = DADOS_DINAMICOS.length;
+        $('premioIndividual').innerText = DADOS_DINAMICOS.length ? brl(PREMIO_ESTIMADO / DADOS_DINAMICOS.length) : brl(0);
+        atualizarResumo();
+        renderJogos();
     } catch (error) {
-        console.error("Erro:", error);
-        display.innerHTML = "<p style='text-align:center; color:#ff4444; padding:40px;'>Erro ao carregar dados.</p>";
+        console.error('Erro:', error);
+        display.innerHTML = '<div class="estado erro">Erro ao carregar dados.<br><small style="font-weight:400;color:var(--text-dim)">' + esc(error && error.message ? error.message : error) + '</small><br><button type="button" class="btn btn-contorno" style="max-width:260px;margin:14px auto 0" onclick="carregarDados()">TENTAR NOVAMENTE</button></div>';
     }
 }
 
-function desenhar(sorteados = []) {
-    const container = document.getElementById('displayJogos');
-    container.innerHTML = "";
-    
-    DADOS_DINAMICOS.forEach(p => {
-        let classePendente = p.pago ? "" : "status-pendente";
-        
-        let h = `<div class="player-card ${classePendente}">
-                    <div class="msg-pendente">AGUARDANDO PAGAMENTO</div>
-                    <div class="player-name">${p.nome}</div>
-                    <div class="games-grid">`;
-        
-        p.jogos.forEach((j, i) => {
-            let ac = sorteados.length ? j.filter(n => sorteados.includes(n)).length : 0;
-            
-            let classeDestaque = "";
-            let badge = "";
-            if (ac === 4) { 
-                classeDestaque = "game-quadra"; 
-                badge = '<span class="badge-premio badge-quadra">QUADRA!</span>';
-            } else if (ac === 5) { 
-                classeDestaque = "game-quina"; 
-                badge = '<span class="badge-premio badge-quina">QUINA!</span>';
-            } else if (ac === 6) { 
-                classeDestaque = "game-sena"; 
-                badge = '<span class="badge-premio badge-sena">SENA!</span>';
-            }
-            
-            h += `<div class="game-item ${classeDestaque}">
-                <span style="font-size:0.6rem; color:var(--text-dim); display:block; margin-bottom:5px;">JOGO ${i+1}</span>
-                <div class="balls">
-                    ${j.map(n => `<div class="ball ${sorteados.length ? (sorteados.includes(n) ? 'hit' : 'miss') : ''}">${String(n).padStart(2,'0')}</div>`).join('')}
-                </div>
-                <span style="font-size:0.7rem; color:${ac >= 4 ? '#fff' : 'var(--primary)'}; font-weight:800;">${ac} ACERTOS</span>
-                ${badge}
-            </div>`;
-        });
-        container.innerHTML += h + `</div></div>`;
-    });
+/* Calcula os acertos de cada jogo (0 enquanto não houver sorteio) */
+function avaliar() {
+    TODOS = [];
+    DADOS_DINAMICOS.forEach(c => c.jogos.forEach((j, i) => {
+        TODOS.push({ nome: c.nome, cota: c.cota, jn: i + 1, nums: j, pago: c.pago, ac: SORTEADOS.length ? j.filter(n => SORTEADOS.includes(n)).length : 0 });
+    }));
+    // referência jogo -> avaliação, na mesma ordem
+    let k = 0;
+    DADOS_DINAMICOS.forEach(c => { c.aval = c.jogos.map(() => TODOS[k++]); });
 }
 
+function atualizarResumo() {
+    $('stPart').innerText = GRUPOS.length;
+}
+
+/* ------------------------- Lista de jogos ------------------------- */
+function bolas(nums) {
+    return nums.map(n => {
+        const cls = SORTEADOS.length ? (SORTEADOS.includes(n) ? ' hit' : ' miss') : '';
+        return `<span class="n${cls}">${pad2(n)}</span>`;
+    }).join('');
+}
+
+function melhores() {
+    if (!SORTEADOS.length) return { maior: 0, maiorPago: 0, listaGeral: [], listaPagos: [] };
+    const maior = TODOS.reduce((m, g) => Math.max(m, g.ac), 0);
+    const pagos = TODOS.filter(g => g.pago);
+    const maiorPago = pagos.reduce((m, g) => Math.max(m, g.ac), 0);
+    return { maior, maiorPago, listaGeral: TODOS.filter(g => g.ac === maior), listaPagos: pagos.filter(g => g.ac === maiorPago) };
+}
+
+function renderJogos() {
+    const el = $('displayJogos');
+    if (!DADOS_DINAMICOS.length) return;
+    const m = melhores();
+    const q = norm(filtroTxt.trim());
+    const lista = GRUPOS.filter(gp => !q || norm(gp.nome).includes(q));
+    const totalCotas = lista.reduce((s, gp) => s + gp.cotas.length, 0);
+    $('qtdExibidas').textContent = `${lista.length} ${plural(lista.length, 'participante', 'participantes')} · ${totalCotas} ${plural(totalCotas, 'cota', 'cotas')}`;
+    if (!lista.length) { el.innerHTML = '<div class="vazio-msg">Nenhum participante encontrado com este filtro.</div>'; return; }
+
+    const cartao = c => {
+        const blocos = c.jogos.map((j, i) => {
+            const g = c.aval[i], ac = g.ac;
+            let cls = '', tags = '';
+            if (SORTEADOS.length) {
+                if (ac === 4) { cls = ' q4'; tags += '<span class="tag quadra">Quadra</span>'; }
+                if (ac === 5) { cls = ' q5'; tags += '<span class="tag quina">Quina</span>'; }
+                if (ac === 6) { cls = ' q6'; tags += '<span class="tag sena">Sena</span>'; }
+                if (g.pago && m.maiorPago > 0 && ac === m.maiorPago) {
+                    if (ac === 6) { cls += ' venc'; tags = '<span class="tag venc">🏆 Vencedor</span>' + tags; }
+                    else { cls += ' melhor'; tags = `<span class="tag ${m.listaPagos.length > 1 ? 'empate' : 'melhor'}">${m.listaPagos.length > 1 ? 'Empate' : 'Melhor jogo'}</span>` + tags; }
+                }
+            }
+            const acTxt = SORTEADOS.length ? `<span class="ac">${ac} ${plural(ac, 'acerto', 'acertos')}</span>` : '';
+            return `<div class="jogo${cls}"><div class="jogo-cab"><b>JOGO ${i + 1}</b>${tags}${acTxt}</div><div class="nums">${bolas(j)}</div></div>`;
+        }).join('');
+        const badge = c.pago ? '<span class="tag pago">✓ Pago</span>' : '';
+        const selo = c.pago ? '' : '<div class="selo-pend" aria-label="Pagamento pendente">⏳ Pendente</div>';
+        return `<article class="cota ${c.pago ? 'pago' : 'pendente'}">${selo}
+            <div class="cota-topo"><div class="cota-id"><small>COTA ${pad3(c.cota)}</small><strong>${esc(c.digitado)}</strong>${c.data ? `<span class="reg">🕒 ${dataHora(c.data)}</span>` : ''}</div>${badge}</div>
+            <div class="cota-corpo">${blocos}</div></article>`;
+    };
+
+    el.innerHTML = lista.map(gp => {
+        const pagas = gp.cotas.filter(c => c.pago).length, pend = gp.cotas.length - pagas;
+        const meta = `<span>${gp.cotas.length} ${plural(gp.cotas.length, 'cota', 'cotas')}</span>`
+            + (pagas ? `<span class="tag pago">${pagas} ${plural(pagas, 'paga', 'pagas')}</span>` : '')
+            + (pend ? `<span class="tag pend">${pend} ${plural(pend, 'pendente', 'pendentes')}</span>` : '');
+        return `<section class="participante"><div class="part-cab"><span class="part-ini" aria-hidden="true">${esc(gp.nome.trim().charAt(0).toUpperCase())}</span><h3>${esc(gp.nome)}</h3><div class="part-meta">${meta}</div></div>
+            <div class="grade">${gp.cotas.map(cartao).join('')}</div></section>`;
+    }).join('');
+}
+
+/* ------------------------- Resultado ------------------------- */
+function dataHora(d) {
+    return d.toLocaleDateString('pt-BR') + ' · ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+function etiqueta(g) { return `${esc(g.nome)} · Cota ${pad3(g.cota)} · J${g.jn}`; }
+
+function tileMelhor(cls, titulo, best, lista, comPend) {
+    if (!lista.length) return `<div class="tile ${cls}"><h4>${titulo}</h4><div class="big">—</div><div class="sub">Sem jogos nesta categoria.</div></div>`;
+    const emp = lista.length > 1;
+    const sub = best === 0 ? 'Nenhum jogo acertou dezenas.' : (emp ? `<span class="tag empate">Empate</span> ${lista.length} jogos na primeira colocação` : '1 jogo na primeira colocação');
+    const itens = best === 0 ? '' : '<ul>' + lista.slice(0, 6).map(g => `<li><span>${etiqueta(g)}</span>${comPend && !g.pago ? '<em class="tag pend">Pendente</em>' : ''}</li>`).join('') + '</ul>'
+        + (lista.length > 6 ? `<div class="mais">+ ${lista.length - 6} ${plural(lista.length - 6, 'outro jogo', 'outros jogos')} (veja o ranking)</div>` : '');
+    return `<div class="tile ${cls}"><h4>${titulo}</h4><div class="big">${best}<small>${plural(best, 'acerto', 'acertos')}</small></div><div class="sub">${sub}</div>${itens}</div>`;
+}
+
+function tileOficial() {
+    const cats = [[6, 'Sena'], [5, 'Quina'], [4, 'Quadra']];
+    const venc = TODOS.filter(g => g.pago && g.ac === 6);
+    const secs = cats.map(([k, nm]) => {
+        const todos = TODOS.filter(g => g.ac === k);
+        const pagos = todos.filter(g => g.pago), pend = todos.filter(g => !g.pago);
+        const ordem = pagos.concat(pend);
+        let cont = `${pagos.length} ${plural(pagos.length, 'jogo', 'jogos')}`;
+        if (pend.length) cont += ` + ${pend.length} ${plural(pend.length, 'pendente', 'pendentes')}`;
+        const itens = ordem.length
+            ? '<ul>' + ordem.slice(0, 8).map(g => `<li${g.pago ? '' : ' style="opacity:.65"'}><span>${etiqueta(g)}</span>${g.pago ? (k === 6 ? '<em class="tag venc">Vencedor</em>' : `<em class="tag ${k === 5 ? 'quina' : 'quadra'}">${nm}</em>`) : '<em class="tag pend">Pendente</em>'}</li>`).join('') + '</ul>'
+              + (ordem.length > 8 ? `<div class="mais">+ ${ordem.length - 8} ${plural(ordem.length - 8, 'outro jogo', 'outros jogos')}</div>` : '')
+            : '<div class="sub" style="margin:0">Nenhum jogo.</div>';
+        return `<div class="premio-sec"><div class="premio-sec-cab"><b>${nm}</b><span class="${ordem.length ? 'tem' : ''}">${ordem.length ? cont : '—'}</span></div>${itens}</div>`;
+    }).join('');
+    const topo = venc.length
+        ? `<div class="big">🏆 Sena<small>confirmada</small></div><div class="win-bolas nums" style="max-width:300px;margin-top:8px">${bolas(venc[0].nums).replace(/class="n/g, 'class="n ouro')}</div>`
+        : '<div class="big">Sem Sena<small>paga</small></div>';
+    const aviso = TODOS.some(g => !g.pago && g.ac >= 4) ? '<div class="mais" style="text-align:left;margin-top:10px">Jogos pendentes só valem após a confirmação do pagamento.</div>' : '';
+    return `<div class="tile oficial${venc.length ? ' ganhou' : ' vazio'}"><h4>Premiação</h4>${topo}${secs}${aviso}</div>`;
+}
+
+function rankingDados() {
+    const base = TODOS.filter(g => rankModo === 'todos' || g.pago)
+        .sort((a, b) => b.ac - a.ac || a.nome.localeCompare(b.nome) || a.cota - b.cota || a.jn - b.jn);
+    let pos = 0;
+    return base.map((g, i) => { if (i === 0 || g.ac !== base[i - 1].ac) pos = i + 1; return { g, pos }; });
+}
+
+function rkLinha({ g, pos }, topo) {
+    const top = pos === 1;
+    return `<div class="rk${top ? ' top' : ''}${g.pago ? '' : ' pendente'}">
+        <div class="pos">${pos}º</div>
+        <div class="quem"><strong>${esc(g.nome)}</strong><small>Cota ${pad3(g.cota)} · Jogo ${g.jn}</small>${(top && topo > 1) || !g.pago ? `<div class="tags">${top && topo > 1 ? '<span class="tag empate">Empate</span>' : ''}${g.pago ? '' : '<span class="tag pend">Pendente</span>'}</div>` : ''}</div>
+        <div class="res"><span class="ac">${g.ac} <small>${plural(g.ac, 'acerto', 'acertos')}</small></span></div></div>`;
+}
+
+const RANK_RESUMO = 3;   // quantos aparecem direto na tela; o restante fica na janela sobreposta
+
+function renderRanking() {
+    const lista = rankingDados();
+    const box = $('rankLinhas'), mais = $('rkMais');
+    if (!lista.length || lista[0].g.ac === 0) {
+        box.innerHTML = '<div class="vazio-msg">Nenhum jogo teve acertos nesta conferência.</div>';
+        mais.hidden = true;
+    } else {
+        const topo = lista.filter(r => r.pos === 1).length;
+        box.innerHTML = lista.slice(0, RANK_RESUMO).map(r => rkLinha(r, topo)).join('');
+        if (lista.length > RANK_RESUMO) {
+            mais.hidden = false;
+            mais.innerHTML = `<button type="button" class="btn btn-contorno" id="btnRkMais">VER RANKING COMPLETO (${lista.length} jogos)</button>`;
+            $('btnRkMais').onclick = abrirRanking;
+        } else mais.hidden = true;
+    }
+    if (!$('rankModal').hidden) renderRankModal();
+}
+
+function renderRankModal() {
+    const lista = rankingDados();
+    const topo = lista.filter(r => r.pos === 1).length;
+    document.querySelectorAll('.seg-rk button').forEach(x => x.classList.toggle('on', x.dataset.rk === rankModo));
+    $('rkModalSub').textContent = `${lista.length} ${plural(lista.length, 'jogo', 'jogos')}`;
+    $('rkModalLinhas').innerHTML = (!lista.length || lista[0].g.ac === 0)
+        ? '<div class="vazio-msg">Nenhum jogo teve acertos nesta conferência.</div>'
+        : lista.map(r => rkLinha(r, topo)).join('');
+}
+
+function abrirRanking() { $('rankModal').hidden = false; renderRankModal(); $('rkFechar').focus(); }
+function fecharRanking() { $('rankModal').hidden = true; }
+
+function renderResultado() {
+    const m = melhores();
+    $('resultado').hidden = false;
+    $('resPill').textContent = `${TODOS.length} jogos conferidos`;
+    $('rsMaior').textContent = m.maior;
+    $('rsQtd').textContent = m.listaGeral.length;
+    $('rsMaiorPago').textContent = m.maiorPago;
+    $('tiles').innerHTML =
+        tileMelhor('geral', 'Melhor desempenho geral', m.maior, m.listaGeral, true) +
+        tileOficial();
+    renderRanking();
+}
+
+/* ------------------------- Conferência ------------------------- */
 function dispararFogos() {
     const duration = 6 * 1000;
     const animationEnd = Date.now() + duration;
     const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 10001 };
-
-    function randomInRange(min, max) {
-        return Math.random() * (max - min) + min;
-    }
-
-    const interval = setInterval(function() {
+    const randomInRange = (min, max) => Math.random() * (max - min) + min;
+    const interval = setInterval(function () {
         const timeLeft = animationEnd - Date.now();
-
-        if (timeLeft <= 0) {
-            return clearInterval(interval);
-        }
-
+        if (timeLeft <= 0) return clearInterval(interval);
         const particleCount = 50 * (timeLeft / duration);
+        if (typeof confetti !== 'function') return clearInterval(interval);
         confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
         confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
     }, 250);
 }
 
+let celebTimer;
+function fecharCelebracao() { $('celebration-overlay').style.display = 'none'; clearTimeout(celebTimer); }
+
 function conferir() {
-    const raw = document.getElementById('sorteados').value.trim();
-    if(!raw) return;
+    const raw = $('sorteados').value.trim();
+    const inp = $('sorteados'); inp.classList.remove('invalido');
+    if (!raw) { inp.classList.add('invalido'); return toast('Informe os 6 números sorteados.'); }
     const sorteados = raw.split(/[\s,.-]+/).map(Number).filter(n => n > 0 && n <= 60);
-    if(sorteados.length !== 6) return alert("Insira os 6 números sorteados!");
-    
-    desenhar(sorteados);
-    
-    let nomesGanhadores = [];
-    DADOS_DINAMICOS.forEach(p => {
-        if(!p.pago) return;
-        p.jogos.forEach(j => {
-            if(j.filter(n => sorteados.includes(n)).length === 6) {
-                if(!nomesGanhadores.includes(p.nome)) nomesGanhadores.push(p.nome);
-            }
-        });
-    });
+    if (sorteados.length !== 6) { inp.classList.add('invalido'); return toast('Insira os 6 números sorteados!'); }
+    if (new Set(sorteados).size !== 6) { inp.classList.add('invalido'); return toast('Os 6 números sorteados devem ser diferentes.'); }
+    if (!DADOS_DINAMICOS.length) return toast('Aguarde o carregamento dos jogos.');
 
-    const cardResumo = document.getElementById('cardGanhador');
-    const displayNomes = document.getElementById('nomeGanhadores');
+    SORTEADOS = sorteados.slice().sort((a, b) => a - b);
+    avaliar();
+    $('sortBolas').innerHTML = SORTEADOS.map(n => `<span class="n ouro">${pad2(n)}</span>`).join('');
+    $('sortLinha').hidden = false;
 
-    if(nomesGanhadores.length > 0) {
+    // Ganhadores oficiais: somente jogos PAGOS com 6 acertos (regra existente)
+    const nomesGanhadores = [];
+    TODOS.forEach(g => { if (g.pago && g.ac === 6 && !nomesGanhadores.includes(g.nome)) nomesGanhadores.push(g.nome); });
+
+    const cardResumo = $('cardGanhador'), displayNomes = $('nomeGanhadores');
+    if (nomesGanhadores.length > 0) {
         cardResumo.classList.add('winner-mode');
-        displayNomes.innerText = nomesGanhadores.join(", ");
-        
-        // EFEITOS DE CELEBRAÇÃO RADIANTE
-        document.getElementById('celebration-overlay').style.display = 'flex';
+        displayNomes.innerText = nomesGanhadores.join(', ');
+        $('celebration-overlay').style.display = 'flex';
         dispararFogos();
-        
-        setTimeout(() => {
-            document.getElementById('celebration-overlay').style.display = 'none';
-        }, 7000);
-
+        clearTimeout(celebTimer);
+        celebTimer = setTimeout(fecharCelebracao, 7000);
     } else {
         cardResumo.classList.remove('winner-mode');
-        displayNomes.innerText = "Nenhum";
+        displayNomes.innerText = 'Nenhum';
     }
+
+    renderResultado();
+    renderJogos();
+    $('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function limpar() {
+    SORTEADOS = []; avaliar();
+    $('sorteados').value = ''; $('sorteados').classList.remove('invalido');
+    $('sortLinha').hidden = true; $('resultado').hidden = true; fecharRanking();
+    $('cardGanhador').classList.remove('winner-mode'); $('nomeGanhadores').innerText = 'Nenhum';
+    renderJogos();
+}
+
+/* ------------------------- Auditoria de jogos repetidos ------------------------- */
 function runAudit() {
-    let mapaJogos = {};
-    let repetidos = [];
+    const mapaJogos = {};
     DADOS_DINAMICOS.forEach(p => {
         p.jogos.forEach(jogo => {
-            let jogoKey = [...jogo].sort((a, b) => a - b).join('-');
+            const jogoKey = [...jogo].sort((a, b) => a - b).join('-');
             if (!mapaJogos[jogoKey]) mapaJogos[jogoKey] = [];
-            mapaJogos[jogoKey].push(p.nome);
+            mapaJogos[jogoKey].push(`${p.nome} (cota ${pad3(p.cota)})`);
         });
     });
-    for (let key in mapaJogos) {
-        if (mapaJogos[key].length > 1) {
-            let numeros = key.split('-').map(n => n.padStart(2, '0')).join(' ');
-            repetidos.push(`Jogo: [${numeros}]\nParticipantes: ${mapaJogos[key].join(', ')}`);
-        }
-    }
-    if (repetidos.length > 0) alert("⚠️ JOGOS REPETIDOS:\n\n" + repetidos.join('\n\n'));
-    else alert("✅ Nenhum jogo repetido! ✅");
+    const repetidos = Object.keys(mapaJogos).filter(k => mapaJogos[k].length > 1);
+    $('audTit').textContent = repetidos.length ? '⚠️ Jogos repetidos' : '✅ Nenhum jogo repetido';
+    $('audCorpo').innerHTML = repetidos.length
+        ? repetidos.map(k => `<div class="rep"><div class="nums" style="max-width:300px">${k.split('-').map(n => `<span class="n">${pad2(Number(n))}</span>`).join('')}</div><p>Participantes: ${mapaJogos[k].map(esc).join(', ')}</p></div>`).join('')
+        : '<p class="dica" style="font-size:14px">Todos os jogos cadastrados são diferentes entre si.</p>';
+    $('auditoria').hidden = false;
+    $('audFechar').focus();
 }
+
+/* ------------------------- Eventos ------------------------- */
+$('btnConferir').onclick = conferir;
+$('btnLimpar').onclick = limpar;
+$('sorteados').addEventListener('keydown', e => { if (e.key === 'Enter') conferir(); });
+$('btnAudit').onclick = runAudit;
+$('audFechar').onclick = () => { $('auditoria').hidden = true; };
+$('auditoria').addEventListener('click', e => { if (e.target === $('auditoria')) $('auditoria').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('auditoria').hidden = true; fecharRanking(); fecharCelebracao(); } });
+$('celebration-overlay').addEventListener('click', fecharCelebracao);
+$('busca').addEventListener('input', e => { filtroTxt = e.target.value; renderJogos(); });
+document.querySelectorAll('.seg-rk').forEach(seg => seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    rankModo = b.dataset.rk;
+    document.querySelectorAll('.seg-rk button').forEach(x => x.classList.toggle('on', x.dataset.rk === rankModo));
+    renderRanking();
+}));
+$('rkFechar').onclick = fecharRanking;
+$('rankModal').addEventListener('click', e => { if (e.target === $('rankModal')) fecharRanking(); });
 
 carregarDados();
 </script>
